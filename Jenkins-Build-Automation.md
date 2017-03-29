@@ -27,6 +27,13 @@ git merge "$TAG"
 git push ssh --force HEAD:master
 ```
 
+## Post-Build Task
+
+```bash
+#!/bin/bash
+VBoxManage list vms | grep -E "packer-virtualbox-iso-.*" | sed 's/.* {/{/g' | while IFS= read -r file; do VBoxManage unregistervm --delete "$file" || true; done
+```
+
 ## To Do:
 
 - [ ] Rollback if something goes wrong...
